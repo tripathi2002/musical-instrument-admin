@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BrandService } from 'src/app/services/brand.service';
 
@@ -20,15 +20,20 @@ export class AddBrandComponent {
   }
 
   brand = new FormGroup({
-    title: new FormControl('')
+    title: new FormControl('', [Validators.required, Validators.pattern(/\S/)])
   });
 
 
   add(){
-        // console.log("Hello");
-    this.Brand.addBrand(this.brand.value)
+    if (this.brand.invalid) {
+      this.brand.markAllAsTouched();
+      return;
+    }
+    const title = (this.brand.value.title || '').trim();
+    this.Brand.addBrand({ title })
       .subscribe((data)=> {
         alert("Brand Added Successfully!");
+        this.brand.reset({ title: '' });
       }, (err)=>{
         document.getElementById('err').style.display = 'block';
         this.error = err.message;

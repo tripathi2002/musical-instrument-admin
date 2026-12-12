@@ -11,9 +11,12 @@
 
                 <label for="title">Title</label>
                 <input type="text" name="title" formControlName="title" id="title">
+                <small *ngIf="brand.get('title')?.invalid && brand.get('title')?.touched">
+                    Brand title is required.
+                </small>
             </div>
             <br>
-            <button type="submit">Add</button>
+            <button type="submit" [disabled]="brand.invalid">Add</button>
         </form>
     </div>
 
